@@ -3,6 +3,15 @@
 /node_modules
 /build
 
+# images
+uploads/*
+
+# Keep uploads folder but ignore files
+!uploads/.gitkeep
+
+# Mock files
+__mocks__
+
 # Logs
 logs
 *.log

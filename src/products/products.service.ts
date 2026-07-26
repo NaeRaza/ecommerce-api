@@ -65,7 +65,7 @@ export class ProductsService {
     });
 
     if (!product) {
-      throw new NotFoundException(`Produit ${id} introuvable`);
+      throw new NotFoundException(`Product ${id} not found`);
     }
     return product;
   }
@@ -97,5 +97,15 @@ export class ProductsService {
     await this.prismaService.product.delete({
       where: { id },
     });
+  }
+
+  async uploadImage(id: number, name: string) {
+    const product = await this.prismaService.product.update({
+      where: { id },
+      data: {
+        imageUrl: name,
+      },
+    });
+    return product;
   }
 }

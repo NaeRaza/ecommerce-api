@@ -4,10 +4,13 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Query,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -18,6 +21,8 @@ import { RolesGuard } from 'src/auth/roles.guard';
 import { Roles } from 'src/auth/roles.decorator';
 import { Role } from 'generated/prisma/enums';
 import { QueryProductDto } from './dto/query-product.dto';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { multerConfig } from './multer.config';
 
 @ApiBearerAuth()
 @UseGuards(JwtGuard, RolesGuard)
@@ -62,5 +67,14 @@ export class ProductsController {
   @Delete(':id')
   remove(@Param('id') id: number) {
     return this.productsService.remove(Number(id));
+  }
+
+  @Post(':id/image')
+  @UseInterceptors(FileInterceptor('image', multerConfig))
+  uploadImage(
+    @Param('id', ParseIntPipe) id: number,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    return this.productsService.uploadImage(id, file.filename);
   }
 }

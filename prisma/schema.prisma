@@ -4,8 +4,8 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
   moduleFormat = "cjs"
 }
 
@@ -14,24 +14,25 @@ datasource db {
 }
 
 model Product {
-  id Int @id @default(autoincrement())
-  name String 
-  price Float
+  id         Int         @id @default(autoincrement())
+  name       String
+  price      Float
   categoryId Int
-  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  orderItem OrderItem[]
+  imageUrl   String?
+  category   Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  orderItem  OrderItem[]
 }
 
 model User {
-  id String @id @default(uuid())
-  name String 
-  email String @unique
-  password String
-  resetToken String?
+  id               String    @id @default(uuid())
+  name             String
+  email            String    @unique
+  password         String
+  resetToken       String?
   resetTokenExpiry DateTime?
-  refreshToken String?
-  order Order[]
-  role Role @default(CLIENT)
+  refreshToken     String?
+  order            Order[]
+  role             Role      @default(CLIENT)
 }
 
 enum Role {
@@ -41,8 +42,8 @@ enum Role {
 }
 
 model Category {
-  id Int @id @default(autoincrement())
-  name String
+  id      Int       @id @default(autoincrement())
+  name    String
   product Product[]
 }
 
@@ -55,21 +56,21 @@ enum OrderStatus {
 }
 
 model Order {
-  id String @id @default(uuid())
-  status OrderStatus @default(PENDING)
-  createdAt DateTime @default(now())
-  userId String
-  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  orderItem OrderItem []
+  id        String      @id @default(uuid())
+  status    OrderStatus @default(PENDING)
+  createdAt DateTime    @default(now())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderItem OrderItem[]
 }
 
 model OrderItem {
-  id Int @id @default(autoincrement())
-  orderId String
+  id        Int      @id @default(autoincrement())
+  orderId   String
   productId Int
-  quantity Float
-  price Float
-  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity  Float
+  price     Float
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
   createdAt DateTime @default(now())
 }

@@ -27,7 +27,7 @@ export class OrdersService {
             const product = products.find((p) => p.id === item.productId);
             if (!product) {
               throw new NotFoundException(
-                `Produit ${item.productId} introuvable`,
+                `Product ${item.productId} not found`,
               );
             }
             return {

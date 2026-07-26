@@ -28,7 +28,7 @@ export class AuthService {
       where: { email },
     });
 
-    if (existingUser) throw new ConflictException('Email déjà existant');
+    if (existingUser) throw new ConflictException('Email already exists');
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -63,12 +63,12 @@ export class AuthService {
       where: { email },
     });
     if (!user) {
-      throw new UnauthorizedException('Email incorrect');
+      throw new UnauthorizedException('Invalid email');
     }
     const verifyPassword = await bcrypt.compare(password, user.password);
 
     if (!verifyPassword) {
-      throw new UnauthorizedException('Mot de passe incorrect');
+      throw new UnauthorizedException('Invalid password');
     }
 
     const refresh_token = this.jwtService.sign(
@@ -102,7 +102,7 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new UnauthorizedException('Email incorrect');
+      throw new UnauthorizedException('Invalid email');
     }
 
     const token = crypto.randomBytes(32).toString('hex');
@@ -119,7 +119,7 @@ export class AuthService {
     try {
       await this.mailService.sendResetPassword(email, user.name, token);
     } catch (error) {
-      throw new InternalServerErrorException("Erreur lors de l'envoi du mail");
+      throw new InternalServerErrorException('Error sending email');
     }
 
     return { message: 'Un email de réinitialisation a été envoyé' };
@@ -133,13 +133,13 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new UnauthorizedException('Token invalide');
+      throw new UnauthorizedException('Invalid token');
     }
 
     // Étape 2 — Vérifier que le token n'est pas expiré
 
     if (!user.resetTokenExpiry || user.resetTokenExpiry < new Date()) {
-      throw new UnauthorizedException('Token expiré');
+      throw new UnauthorizedException('Token expired');
     }
     // Si expiré → lancer une exception
 
@@ -194,7 +194,7 @@ export class AuthService {
       const verifyToken = this.jwtService.verify(refreshToken);
       sub = verifyToken.sub;
     } catch {
-      throw new UnauthorizedException('Refresh token invalide');
+      throw new UnauthorizedException('Invalid refresh token');
     }
 
     // Étape 2 — Trouver l'utilisateur en DB par son id
@@ -206,16 +206,16 @@ export class AuthService {
     //           bcrypt.compare(refreshToken, user.refreshToken)
 
     if (!user) {
-      throw new UnauthorizedException('Token invalide');
+      throw new UnauthorizedException('Invalid token');
     }
 
     if (!user.refreshToken) {
-      throw new UnauthorizedException('Token expiré');
+      throw new UnauthorizedException('Invalid token');
     }
     const isValidToken = await bcrypt.compare(refreshToken, user.refreshToken);
 
     if (!isValidToken) {
-      throw new UnauthorizedException('Refresh token invalide');
+      throw new UnauthorizedException('Invalid refresh token');
     }
 
     // Étape 4 — Générer un nouvel access token et retourner
