@@ -65,7 +65,7 @@ export class ProductsService {
     });
 
     if (!product) {
-      throw new NotFoundException(`Product ${id} not found`);
+      throw new NotFoundException(`Product not found`);
     }
     return product;
   }
