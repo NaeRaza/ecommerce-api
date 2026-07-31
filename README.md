@@ -12,6 +12,7 @@ API REST ecommerce construite avec NestJS, Prisma 7 et PostgreSQL.
 - **Swagger** — documentation interactive
 - **Mailtrap** — emails en développement
 - **class-validator** — validation des DTOs
+- **Jest** — tests unitaires
 
 ---
 
@@ -61,6 +62,31 @@ Disponible sur `http://localhost:3000/api` après avoir lancé le projet.
 
 ---
 
+## Tests
+
+```bash
+# Lancer les tests
+npm run test
+
+# Lancer en watch mode
+npm run test:watch
+
+# Voir la couverture de code
+npm run test:cov
+```
+
+### Couverture des tests
+
+| Service | Tests |
+|---|---|
+| AuthService | 18 tests |
+| CategoryService | 6 tests |
+| ProductsService | 8 tests |
+| OrdersService | 7 tests |
+| **Total** | **39 tests** |
+
+---
+
 ## Fonctionnalités
 
 ### Authentification
@@ -69,6 +95,8 @@ Disponible sur `http://localhost:3000/api` après avoir lancé le projet.
 - `GET /auth/me` — profil de l'utilisateur connecté
 - `POST /auth/forgot-password` — demande de réinitialisation du mot de passe
 - `POST /auth/reset-password` — réinitialiser le mot de passe
+- `POST /auth/refresh` — renouveler l'access token
+- `POST /auth/logout` — se déconnecter
 
 ### Produits
 - `GET /products` — liste avec pagination et filtres
@@ -76,6 +104,7 @@ Disponible sur `http://localhost:3000/api` après avoir lancé le projet.
 - `POST /products` — créer un produit (ADMIN)
 - `PATCH /products/:id` — modifier un produit (ADMIN)
 - `DELETE /products/:id` — supprimer un produit (ADMIN)
+- `POST /products/:id/image` — uploader une image (ADMIN)
 
 ### Catégories
 - `GET /category` — liste des catégories
@@ -87,7 +116,7 @@ Disponible sur `http://localhost:3000/api` après avoir lancé le projet.
 - `POST /orders` — passer une commande (CLIENT)
 - `GET /orders` — mes commandes
 - `GET /orders/history` — historique avec totaux
-- `GET /orders/:id` — détail d'une commande
+- `GET /orders/:id` — détail d'une commande avec total calculé
 - `PATCH /orders/:id` — modifier le statut (ADMIN)
 
 ---
@@ -126,7 +155,7 @@ GET /products?categoryId=1
 ```
 src/
 ├── auth/         → authentification JWT + rôles
-├── products/     → CRUD produits + pagination
+├── products/     → CRUD produits + pagination + upload
 ├── category/     → CRUD catégories
 ├── orders/       → gestion des commandes
 ├── mail/         → système d'emails
