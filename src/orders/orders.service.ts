@@ -26,9 +26,7 @@ export class OrdersService {
           create: items.map((item) => {
             const product = products.find((p) => p.id === item.productId);
             if (!product) {
-              throw new NotFoundException(
-                `Product ${item.productId} not found`,
-              );
+              throw new NotFoundException('Product not found');
             }
             return {
               productId: item.productId,
