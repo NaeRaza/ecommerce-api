@@ -22,12 +22,39 @@ API REST ecommerce construite avec NestJS, Prisma 7 et PostgreSQL.
 npm install
 ```
 
+## Docker (Recommandé)
+
+Lancez l'application avec Docker Compose (inclut PostgreSQL):
+
+```bash
+docker-compose up --build
+```
+
+La première exécution téléchargera les images et créera les conteneurs. Les migrations Prisma se feront automatiquement.
+
+**Arrêter les conteneurs:**
+```bash
+docker-compose down
+```
+
+**Vérifier les conteneurs en cours:**
+```bash
+docker-compose ps
+```
+
+**Accès:**
+- API: `http://localhost:3000`
+- Swagger: `http://localhost:3000/api`
+- PostgreSQL: `localhost:5433` (externe)
+
+---
+
 ## Configuration
 
 Crée un fichier `.env` à la racine du projet :
 
 ```bash
-DATABASE_URL=postgresql://user:password@localhost:5432/ecommerce
+DATABASE_URL=postgresql://postgres:admin1234@localhost:5433/ecommerce_nest
 JWT_SECRET=ton_secret_jwt
 MAIL_HOST=sandbox.smtp.mailtrap.io
 MAIL_PORT=2525
@@ -36,7 +63,13 @@ MAIL_PASS=ton_password
 MAIL_FROM=noreply@ecommerce.com
 ```
 
+**Avec Docker:** Les variables d'environnement sont automatiquement configurées dans `docker-compose.yml`.
+
 ## Base de données
+
+**Avec Docker (recommandé):** Les migrations se font automatiquement au démarrage.
+
+**Développement local (sans Docker):**
 
 ```bash
 # Créer les tables
