@@ -15,6 +15,7 @@ describe('CategoryService', () => {
   let service: CategoryService;
 
   beforeEach(async () => {
+    jest.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         CategoryService,
