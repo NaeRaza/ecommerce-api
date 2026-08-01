@@ -9,8 +9,7 @@ uploads/*
 # Keep uploads folder but ignore files
 !uploads/.gitkeep
 
-# Mock files
-__mocks__
+# Mock files (kept for Jest testing)
 
 # Logs
 logs

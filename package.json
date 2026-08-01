@@ -99,7 +99,7 @@
     "moduleNameMapper": {
       "^src/(.*)$": "<rootDir>/$1",
       "^generated/(.*)$": "<rootDir>/../generated/$1",
-      "../../generated/prisma/client": "<rootDir>/../__mocks__/prisma.mock.js"
+      "^.*\\/generated\\/prisma\\/client$": "<rootDir>/../__mocks__/prisma.mock.js"
     }
   }
 }
