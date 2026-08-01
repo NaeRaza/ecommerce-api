@@ -19,8 +19,58 @@ API REST ecommerce construite avec NestJS, Prisma 7 et PostgreSQL.
 ## Installation
 
 ```bash
+git clone https://github.com/NaeRaza/ecommerce-api.git
+cd ecommerce-api
 npm install
 ```
+
+## Quick Start
+
+**Avec Docker (recommandé):**
+```bash
+npm run db:build    # Première fois (build les images)
+npm run db:start    # Lance l'app en arrière-plan
+npm run db:logs     # Voir les logs en temps réel
+```
+
+**Sans Docker:**
+```bash
+npm run start:dev   # Lance en mode développement
+```
+
+---
+
+## Scripts npm
+
+### 🐳 Docker & Base de données
+| Script | Description |
+|---|---|
+| `npm run db:build` | Build Docker initial (première fois) |
+| `npm run db:start` | Lancer l'app en arrière-plan |
+| `npm run db:stop` | Arrêter les conteneurs |
+| `npm run db:restart` | Redémarrer |
+| `npm run db:logs` | Voir les logs de l'app |
+| `npm run db:logs:db` | Voir les logs de PostgreSQL |
+| `npm run db:migrate` | Appliquer les migrations Prisma |
+| `npm run db:reset` | Réinitialiser la BD complètement |
+
+### 🚀 Développement
+| Script | Description |
+|---|---|
+| `npm run start` | Lancer l'app (mode normal) |
+| `npm run start:dev` | Lancer en watch mode (développement) |
+| `npm run start:prod` | Lancer la version compilée (production) |
+
+### ✅ Tests & Qualité
+| Script | Description |
+|---|---|
+| `npm run test` | Lancer tous les tests |
+| `npm run test:watch` | Tests en watch mode |
+| `npm run test:cov` | Voir la couverture de code |
+| `npm run lint` | Vérifier/corriger le linting |
+| `npm run format` | Formater le code Prettier |
+
+---
 
 ## Docker (Recommandé)
 
