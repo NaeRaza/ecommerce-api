@@ -23,7 +23,7 @@ services:
       POSTGRES_PASSWORD: admin1234
       POSTGRES_DB: ecommerce_nest
     ports:
-      - "${DB_PORT}:5432"
+      - "${DB_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
